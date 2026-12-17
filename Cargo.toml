@@ -1,0 +1,12 @@
+[package]
+name = "qj3005p"
+version = "0.1.0"
+edition = "2021"
+description = "Windows desktop app for the QJE QJ3005P programmable DC bench power supply"
+
+[dependencies]
+eframe = "0.31"
+serialport = "4"
+
+[profile.release]
+opt-level = 2

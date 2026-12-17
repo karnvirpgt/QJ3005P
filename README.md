@@ -1,22 +1,25 @@
 # QJE QJ3005P Control
 
-Windows desktop app for the QJE QJ3005P (30 V / 5 A programmable DC bench power supply) over USB serial.
+Windows desktop app for the QJE QJ3005P (30 V / 5 A programmable DC bench power supply) over USB serial. Written in Rust with `egui`/`eframe` and `serialport` (a port of the original Python/Tkinter app).
 
-- `psu.py` — serial driver (`pyserial`, 9600 8N1, ASCII protocol with literal `\n` terminator).
-- `app.py` — Tkinter GUI: live voltage / current / power, CV/CC mode, output state, setpoint entry, output toggle.
+- `src/psu.rs` — serial driver (`serialport`, 9600 8N1, ASCII protocol with literal `\n` terminator).
+- `src/worker.rs` — background worker owning the serial port: polls readings and executes UI commands.
+- `src/app.rs` — egui GUI: live voltage / current / power, CV/CC mode, output state, setpoint entry, output toggle.
+- `src/main.rs` — CLI entry point (`--port`, `--selftest`).
 
 ## Requirements
 
-- Python 3.9+ with Tkinter
-- `pyserial>=3.5` (`pip install -r requirements.txt`)
+- Rust toolchain (stable; edition 2021)
 - QJE QJ3005P connected via USB (CP210x driver; auto-detects `COM9` or the first port)
 
 ## Usage
 
 ```bash
-python app.py                 # launch GUI (auto-picks COM9)
-python app.py --port COM3     # explicit port
-python app.py --selftest      # read-only connectivity check
+cargo run --release                # launch GUI (auto-picks COM9)
+cargo run --release -- --port COM3 # explicit port
+cargo run --release -- --selftest  # read-only connectivity check
+cargo test                         # unit tests (no hardware needed)
+cargo build --release              # binary at target/release/qj3005p.exe
 ```
 
 ## Protocol notes
